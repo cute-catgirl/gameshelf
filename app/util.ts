@@ -1,17 +1,25 @@
 // TYPES
 export interface Game {
-    title: string
+    id: string;
+    title: string;
+    coverImage?: string;
+}
+
+export interface Tag {
+    id: string;
+    name: string;
+    color: string;
 }
 
 // COLORS :3
-export interface Color {
+interface Color {
     red: number;
     green: number;
     blue: number;
     alpha?: number;
 }
 
-export function color(colorString: string) {
+function toColor(colorString: string) {
     const color: Color = {
         red: 0,
         green: 0,
@@ -40,8 +48,9 @@ export function color(colorString: string) {
     return color;
 }
 
-export function luminance(color: Color): number {
-    const [r, g, b] = [color.red, color.green, color.blue].map((channel) => {
+export function luminance(color: string): number {
+    const {red, green, blue} = toColor(color);
+    const [r, g, b] = [red, green, blue].map((channel) => {
         const normalized = channel / 255;
         return normalized <= 0.04045
         ? normalized / 12.92
@@ -50,6 +59,7 @@ export function luminance(color: Color): number {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-export function RGBString(color: Color): string {
-    return `rgb(${color.red},${color.green},${color.blue})`
+export function RGBString(color: string): string {
+    const {red, green, blue} = toColor(color);
+    return `rgb(${red},${green},${blue})`
 }
