@@ -8,9 +8,9 @@ interface GameCardProps {
 }
 
 export function GameCard({game, tags}: GameCardProps) {
-    return <div className="border border-slate-200 w-3xs h-100 flex flex-col rounded-lg overflow-hidden shadow-md bg-white">
+    return <div className="border relative border-slate-200 w-3xs h-100 flex flex-col rounded-lg overflow-hidden shadow-sm bg-white group hover:bg-slate-50 trnasition-all">
         <div className="relative w-full h-full">
-            <Image src={game.coverImage || ""} alt={game.title} fill={true} className="object-cover object-top" />
+            <Image src={game.coverImage || ""} alt={"Cover image for " + game.title} fill={true} className="object-cover object-top group-hover:brightness-90 transition-all" />
         </div>
         <div className="px-2">
             <h1 className="text-lg font-medium py-1">{game.title}</h1>
