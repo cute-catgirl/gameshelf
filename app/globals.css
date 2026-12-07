@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter);
+    --font-sans: var(--font-nunito-sans);
+}
+
+@utility btn-grow {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+    }
+}
+
+@utility btn-grow-* {
+    --btn-scale: calc(--value(integer) * 1px);
+    &::before {
+        width: calc(var(--btn-scale) + 100%);
+        height: calc(var(--btn-scale) + 100%);
+        inset: calc(var(--btn-scale) * -0.5);
+    }
 }
