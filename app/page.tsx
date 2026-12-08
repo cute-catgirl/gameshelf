@@ -52,11 +52,7 @@ export default function Home() {
     return (
         <div>
             <Header />
-            <div className="p-4 flex gap-2">
-                <GameList />
-                {/* <GameCard game={testGame} tags={testTags} />
-                <GameCard game={testGame2} tags={testTags2} /> */}
-            </div>
+            <GameList />
         </div>
     );
 }

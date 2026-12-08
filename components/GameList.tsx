@@ -16,10 +16,10 @@ const testTags: Tag[] = [
 ];
 
 export default async function GameList() {
-    const games:Game[] = await getGames("0");
+    const games:Game[] = await getGames();
 
     return (
-        <div>
+        <div className="p-4 gap-2 flex flex-row flex-wrap">
             {games?.map((game, i) => (
                 <GameCard
                     key={i}

@@ -56,8 +56,9 @@ export async function deleteGame(id: string) {
     return { success: true, data };
 }
 // get a single game
-export async function getGame(id: string) {
+export async function getGame(id:string) {
     const supabase = await createClient();
+
     const { data, error } = await supabase
         .from("game")
         .select()
@@ -72,12 +73,17 @@ export async function getGame(id: string) {
 
 }
 // get all games of a user
-export async function getGames(account_id: string) {
-    const supabase = await createClient();
+export async function getGames() {
+    const supabase = await createClient();    
+
+    const { data: claimsData } = await supabase.auth.getClaims();
+    const claims = claimsData?.claims;
+    console.log(claims?.sub);
+
     const { data, error } = await supabase
         .from("game")
         .select()
-        .eq("account_id", account_id);
+        .eq("account_id", claims?.sub);
     
     if (error) {
         console.log(error);
