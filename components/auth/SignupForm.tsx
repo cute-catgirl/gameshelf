@@ -1,6 +1,6 @@
 "use client";
 import { startTransition, useEffect, useState } from "react";
-import { signup } from "../../auth/actions";
+import { signup } from "../../app/auth/actions";
 import Button from "../Button";
 import Input from "../Input";
 import LinkButton from "../LinkButton";

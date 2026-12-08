@@ -1,6 +1,6 @@
-"use client";
 import { Game, Tag } from "./util";
-import { GameCard } from "./components/GameCard";
+import { GameCard } from "../components/GameCard";
+import Header from "../components/Header";
 
 const testGame: Game = {
     id: "outerwilds",
@@ -49,9 +49,12 @@ const testTags2: Tag[] = [
 
 export default function Home() {
     return (
-        <div className="p-4 flex gap-2">
-            <GameCard game={testGame} tags={testTags} />
-            <GameCard game={testGame2} tags={testTags2} />
+        <div>
+            <Header />
+            <div className="p-4 flex gap-2">
+                <GameCard game={testGame} tags={testTags} />
+                <GameCard game={testGame2} tags={testTags2} />
+            </div>
         </div>
     );
 }

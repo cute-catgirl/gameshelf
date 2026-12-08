@@ -1,4 +1,4 @@
-import { ChangeEventHandler, InputHTMLAttributes, useId } from "react";
+import { InputHTMLAttributes, useId } from "react";
 
 interface InputProps {
     name: string;

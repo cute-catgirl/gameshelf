@@ -1,4 +1,4 @@
-import SignupForm from "@/app/components/auth/SignupForm";
+import SignupForm from "@/components/auth/SignupForm";
 import { createClient } from "@/lib/supabase/client";
 
 export default function SignupPage() {

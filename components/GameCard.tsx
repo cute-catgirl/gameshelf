@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Game, Tag } from "../util";
+import { Game, Tag } from "../app/util";
 import { Pill } from "./Pill";
 
 interface GameCardProps {
