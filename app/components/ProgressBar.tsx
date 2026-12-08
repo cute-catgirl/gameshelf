@@ -1,4 +1,3 @@
-
 interface ProgressBarProps {
     done: number;
     total: number;

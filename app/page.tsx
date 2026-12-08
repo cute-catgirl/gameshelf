@@ -1,20 +1,21 @@
 "use client";
 import { Game, Tag } from "./util";
 import { GameCard } from "./components/GameCard";
+import GameList from "./components/GameList";
 
-const testGame: Game = {
-    id: "outerwilds",
-    title: "Outer Wilds",
-    coverImage:
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/753640/library_600x900.jpg",
-};
+// const testGame: Game = {
+//     id: "outerwilds",
+//     title: "Outer Wilds",
+//     cover_image:
+//         "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/753640/library_600x900.jpg",
+// };
 
-const testGame2: Game = {
-    id: "ancientdungeon",
-    title: "Ancient Dungeon VR",
-    coverImage:
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1125240/9fdf25360546b9dac0709bde8b4c39ba9562699b/library_capsule.jpg",
-};
+// const testGame2: Game = {
+//     id: "ancientdungeon",
+//     title: "Ancient Dungeon VR",
+//     cover_image:
+//         "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1125240/9fdf25360546b9dac0709bde8b4c39ba9562699b/library_capsule.jpg",
+// };
 
 const testTags: Tag[] = [
     {
@@ -50,8 +51,9 @@ const testTags2: Tag[] = [
 export default function Home() {
     return (
         <div className="p-4 flex gap-2">
-            <GameCard game={testGame} tags={testTags} />
-            <GameCard game={testGame2} tags={testTags2} />
+            {/* <GameCard game={testGame} tags={testTags} />
+            <GameCard game={testGame2} tags={testTags2} /> */}
+            <GameList />
         </div>
     );
 }

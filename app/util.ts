@@ -2,7 +2,7 @@
 export interface Game {
     id: string;
     title: string;
-    coverImage?: string;
+    cover_image: string;
 }
 
 export interface Tag {

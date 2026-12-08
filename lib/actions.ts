@@ -1,0 +1,91 @@
+"use server";
+import { createClient } from "@/lib/supabase/server";
+import { Game, Tag } from "@/app/util";
+
+// GAME
+// add a game
+export async function addGame(
+    newGame: Game,
+    account_id: string,
+) {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("game")
+        .insert({
+            account_id: account_id,
+            title: newGame.title,
+        })
+        .select();
+
+    if (error) {
+        console.error("Database update failed:", error.message);
+        return { success: false, error: error.message };
+    }
+    return { success: true, data };
+}
+// update a game
+export async function updateGame(
+    id: string,
+    newGame: Game,
+) {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("game")
+        .update(newGame)
+        .eq("id", id)
+        .select();
+
+    if (error) {
+        console.error("Database update failed:", error.message);
+        return { success: false, error: error.message };
+    }
+    return { success: true, data };
+}
+// delete a game
+export async function deleteGame(id: string) {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("game")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error("Database update failed:", error.message);
+        return { success: false, error: error.message };
+    }
+    return { success: true, data };
+}
+// get a single game
+export async function getGame(id: string) {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("game")
+        .select()
+        .eq("id", id)
+        .single();
+    
+    if (error) {
+        console.log(error);
+    }
+
+    return data as Game;
+
+}
+// get all games of a user
+export async function getGames(account_id: string) {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("game")
+        .select()
+        .eq("account_id", account_id);
+    
+    if (error) {
+        console.log(error);
+    }
+
+    return data as Game[];
+
+}
+
+// TAG
+// get

@@ -1,0 +1,32 @@
+import { getGames } from "@/lib/actions";
+import { Game, Tag } from "@/app/util";
+import { GameCard } from "@/app/components/GameCard";
+
+const testTags: Tag[] = [
+    {
+        id: "completed",
+        name: "Completed",
+        color: "#269a47",
+    },
+    {
+        id: "puzzle",
+        name: "Puzzle",
+        color: "#406eff",
+    },
+];
+
+export default async function GameList() {
+    const games:Game[] = await getGames("0");
+
+    return (
+        <div>
+            {games?.map((game, i) => (
+                <GameCard
+                    key={i}
+                    game={game}
+                    tags={testTags}
+                />
+            ))}
+        </div>
+    )
+}
