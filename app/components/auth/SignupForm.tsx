@@ -11,15 +11,26 @@ import { ZxcvbnResult } from "@zxcvbn-ts/core";
 export default function SignupForm() {
     const [password, setPassword] = useState("");
     const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [result, setResult] = useState<ZxcvbnResult>();
     useEffect(() => {
         startTransition(() => {
-            setResult(zxcvbn.check(password, [email]));
+            setResult(zxcvbn.check(password, [email, username]));
         });
-    }, [password, email]);
+    }, [password, username, email]);
 
     return (
         <form action={signup} className="flex flex-col gap-4 w-full">
+            <Input
+                label="Username"
+                name="username"
+                placeholder="your_username"
+                required
+                value={username}
+                onChange={(e) => {
+                    setUsername(e.target.value);
+                }}
+            />
             <Input
                 label="Email Address"
                 name="email"
