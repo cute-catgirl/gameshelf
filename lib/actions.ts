@@ -94,4 +94,37 @@ export async function getGames() {
 }
 
 // TAG
-// get
+// get all the user's tags in the database
+export async function getTags() {
+    const supabase = await createClient();   
+
+    const { data: claimsData } = await supabase.auth.getClaims();
+    const claims = claimsData?.claims;
+    console.log(claims?.sub);
+
+    const { data, error } = await supabase
+        .from("tag")
+        .select()
+        .eq("account_id", claims?.sub);
+    
+    if (error) {
+        console.log(error);
+    }
+
+    return data as Tag[];
+}
+// get tags of a particular game
+export async function getGameTags(game_id:string) {
+    const supabase = await createClient();
+
+    const { data, error } = await supabase
+        .from("game_tag")
+        .select()
+        .eq("game_id", game_id);
+    
+    if (error) {
+        console.log(error);
+    }
+
+    return data as Tag[];
+}

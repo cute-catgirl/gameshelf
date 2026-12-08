@@ -17,36 +17,36 @@ import Header from "@/components/Header";
 //         "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1125240/9fdf25360546b9dac0709bde8b4c39ba9562699b/library_capsule.jpg",
 // };
 
-const testTags: Tag[] = [
-    {
-        id: "completed",
-        name: "Completed",
-        color: "#269a47",
-    },
-    {
-        id: "puzzle",
-        name: "Puzzle",
-        color: "#406eff",
-    },
-];
+// const testTags: Tag[] = [
+//     {
+//         id: "completed",
+//         name: "Completed",
+//         color: "#269a47",
+//     },
+//     {
+//         id: "puzzle",
+//         name: "Puzzle",
+//         color: "#406eff",
+//     },
+// ];
 
-const testTags2: Tag[] = [
-    {
-        id: "inprogress",
-        name: "In Progress",
-        color: "#ff4040",
-    },
-    {
-        id: "roguelike",
-        name: "Roguelike",
-        color: "#7400e3",
-    },
-    {
-        id: "vr",
-        name: "Virtual Reality",
-        color: "#0014e3",
-    },
-];
+// const testTags2: Tag[] = [
+//     {
+//         id: "inprogress",
+//         name: "In Progress",
+//         color: "#ff4040",
+//     },
+//     {
+//         id: "roguelike",
+//         name: "Roguelike",
+//         color: "#7400e3",
+//     },
+//     {
+//         id: "vr",
+//         name: "Virtual Reality",
+//         color: "#0014e3",
+//     },
+// ];
 
 export default function Home() {
     return (
