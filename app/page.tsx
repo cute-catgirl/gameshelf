@@ -49,7 +49,7 @@ const testTags2: Tag[] = [
 
 export default function Home() {
     return (
-        <div>
+        <div className="bg-blue-50 min-h-screen">
             <Header />
             <div className="p-4 flex gap-2">
                 <GameCard game={testGame} tags={testTags} />
