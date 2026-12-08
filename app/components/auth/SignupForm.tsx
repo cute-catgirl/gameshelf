@@ -9,7 +9,8 @@ import { zxcvbn } from "@/lib/zxcvbn";
 
 export default function SignupForm() {
     const [password, setPassword] = useState("");
-    const result = zxcvbn.check(password);
+    const [email, setEmail] = useState("");
+    const result = zxcvbn.check(password, [email]);
 
     return (
         <form action={signup} className="flex flex-col gap-4 w-full">
@@ -18,6 +19,10 @@ export default function SignupForm() {
                 name="email"
                 placeholder="me@example.com"
                 required
+                value={email}
+                onChange={(e) => {
+                    setEmail(e.target.value);
+                }}
             />
             <Input
                 label="Password"
