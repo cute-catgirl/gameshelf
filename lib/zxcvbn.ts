@@ -11,7 +11,7 @@ const options: OptionsType = {
     ...zxcvbnCommonPackage.dictionary,
     ...zxcvbnEnPackage.dictionary,
     // words that belong to your application, e.g. its name
-    userInputs: ['yourAppName'],
+    userInputs: ['gameshelf', 'shelf', 'gamer', 'game'],
   },
   useLevenshteinDistance: true,
 }

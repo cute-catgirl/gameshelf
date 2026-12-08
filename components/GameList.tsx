@@ -1,6 +1,6 @@
 import { getGames } from "@/lib/actions";
 import { Game, Tag } from "@/app/util";
-import { GameCard } from "@/app/components/GameCard";
+import { GameCard } from "@/components/GameCard";
 
 const testTags: Tag[] = [
     {

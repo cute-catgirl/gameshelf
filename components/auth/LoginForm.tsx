@@ -1,4 +1,4 @@
-import { login } from "../../auth/authActions";
+import { login } from "@/app/auth/authActions";
 import Button from "../Button";
 import Input from "../Input";
 import LinkButton from "../LinkButton";
