@@ -1,6 +1,6 @@
 "use client";
 import { useDeferredValue, useEffect, useEffectEvent, useState } from "react";
-import { signup } from "../../auth/actions";
+import { signup } from "../../auth/authActions";
 import Button from "../Button";
 import Input from "../Input";
 import LinkButton from "../LinkButton";
