@@ -1,4 +1,4 @@
-import { ChangeEventHandler, useId } from "react";
+import { ChangeEventHandler, InputHTMLAttributes, useId } from "react";
 
 interface InputProps {
     name: string;
@@ -7,7 +7,7 @@ interface InputProps {
     secure?: boolean;
     placeholder?: string;
     required?: boolean;
-    onChange?: ChangeEventHandler;
+    onChange?: InputHTMLAttributes<HTMLInputElement>["onChange"];
 }
 
 export default function Input({
