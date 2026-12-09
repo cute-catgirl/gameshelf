@@ -8,7 +8,11 @@ import { revalidatePath } from "next/cache";
 
 // GAME
 // add a game
-export async function addGame(title: string, tagIds: string[] = []) {
+export async function addGame(
+    title: string,
+    coverImage: string,
+    tagIds: string[] = [],
+) {
     const supabase = await createClient();
     const { data: claimsData } = await supabase.auth.getClaims();
     const accountId = claimsData?.claims?.sub;
@@ -18,6 +22,7 @@ export async function addGame(title: string, tagIds: string[] = []) {
         .insert({
             account_id: accountId,
             title,
+            cover_image: coverImage,
         })
         .select()
         .single();
@@ -48,12 +53,13 @@ export async function addGame(title: string, tagIds: string[] = []) {
 export async function updateGame(
     id: string,
     title: string,
+    coverImage: string,
     tagIds: string[] = [],
 ) {
     const supabase = await createClient();
     const { data, error } = await supabase
         .from("game")
-        .update({ title })
+        .update({ title, cover_image: coverImage })
         .eq("id", id)
         .select()
         .single();
@@ -106,7 +112,7 @@ export async function deleteGame(id: string, _formData: FormData) {
     revalidatePath("/");
 }
 // get a single game
-export async function getGame(id:string) {
+export async function getGame(id: string) {
     const supabase = await createClient();
 
     const { data, error } = await supabase
@@ -114,17 +120,17 @@ export async function getGame(id:string) {
         .select()
         .eq("id", id)
         .single();
-    
+
     if (error) {
         console.log(error);
     }
 
     return data as Game;
-
 }
+
 // get all games of a user
 export async function getGames() {
-    const supabase = await createClient();    
+    const supabase = await createClient();
 
     const { data: claimsData } = await supabase.auth.getClaims();
     const claims = claimsData?.claims;
@@ -134,19 +140,18 @@ export async function getGames() {
         .from("game")
         .select()
         .eq("account_id", claims?.sub);
-    
+
     if (error) {
         console.log(error);
     }
 
     return data as Game[];
-
 }
 
 // TAG
 // get all the user's tags in the database
 export async function getTags() {
-    const supabase = await createClient();   
+    const supabase = await createClient();
 
     const { data: claimsData } = await supabase.auth.getClaims();
     const claims = claimsData?.claims;
@@ -156,7 +161,7 @@ export async function getTags() {
         .from("tag")
         .select()
         .eq("account_id", claims?.sub);
-    
+
     if (error) {
         console.log(error);
     }
@@ -164,7 +169,7 @@ export async function getTags() {
     return data as Tag[];
 }
 // get tags of a particular game
-export async function getTagsOfGame(game_id:string) {
+export async function getTagsOfGame(game_id: string) {
     const supabase = await createClient();
 
     const { data, error } = await supabase
@@ -175,8 +180,8 @@ export async function getTagsOfGame(game_id:string) {
             color,
             game_tag!inner (game_id)
         `)
-        .eq("game_tag.game_id", game_id)
-    
+        .eq("game_tag.game_id", game_id);
+
     if (error) {
         console.log(error);
     }

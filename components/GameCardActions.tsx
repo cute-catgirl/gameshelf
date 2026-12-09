@@ -35,7 +35,7 @@ export default function GameCardActions({ game, tags }: GameCardActionsProps) {
 
             <Modal isOpen={isEditOpen}>
                 <div className="flex items-baseline gap-2">
-                    <h1 className="w-full">Edit game</h1>
+                    <h1 className="w-full text-2xl">Edit game</h1>
                     <CloseButton onClick={() => setIsEditOpen(false)}>×</CloseButton>
                 </div>
                 {isEditOpen && (

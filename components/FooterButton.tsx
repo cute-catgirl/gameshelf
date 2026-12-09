@@ -19,7 +19,7 @@ export default function FooterButton() {
                 </Button>
                 <Modal isOpen={isModalOpen}>
                     <div className="flex items-baseline gap-2">
-                        <h1 className="w-full">Add game</h1>
+                        <h1 className="w-full text-2xl">Add game</h1>
                         <CloseButton
                             onClick={() => {
                                 setIsModalOpen(false);

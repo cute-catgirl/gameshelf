@@ -19,10 +19,12 @@ export default function GameEditor({
     onSaved,
 }: GameEditorProps) {
     const [title, setTitle] = useState(game?.title ?? "");
+    const [coverImage, setCoverImage] = useState(game?.cover_image ?? "");
     const [error, setError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [availableTags, setAvailableTags] = useState<Tag[]>([]);
     const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialTagIds);
+    const [previewError, setPreviewError] = useState(false);
     const router = useRouter();
 
     useEffect(() => {
@@ -36,9 +38,15 @@ export default function GameEditor({
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         const trimmedTitle = title.trim();
+        const trimmedCoverImage = coverImage.trim();
 
         if (!trimmedTitle) {
             setError("Please enter a game name.");
+            return;
+        }
+
+        if (!trimmedCoverImage) {
+            setError("Please enter an image URL.");
             return;
         }
 
@@ -46,8 +54,8 @@ export default function GameEditor({
         setError("");
 
         const result = game
-            ? await updateGame(game.id, trimmedTitle, selectedTagIds)
-            : await addGame(trimmedTitle, selectedTagIds);
+            ? await updateGame(game.id, trimmedTitle, trimmedCoverImage, selectedTagIds)
+            : await addGame(trimmedTitle, trimmedCoverImage, selectedTagIds);
 
         if (!result.success) {
             setError(result.error || "Could not save the game.");
@@ -56,6 +64,7 @@ export default function GameEditor({
         }
 
         setTitle("");
+        setCoverImage("");
         setSelectedTagIds([]);
         setIsSubmitting(false);
         router.refresh();
@@ -64,11 +73,22 @@ export default function GameEditor({
     }
 
     return (
-        <div style={{width:"100%", overflow:"hidden"}}>
-            <div style={{width:"200px", float:"left"}}>
-
+        <div className="flex w-full gap-4">
+            <div className="relative w-50 self-stretch shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                {coverImage && !previewError ? (
+                    <img
+                        src={coverImage}
+                        alt={title ? `Cover preview for ${title}` : "Game cover preview"}
+                        onError={() => setPreviewError(true)}
+                        className="absolute inset-0 h-full w-full object-cover object-top"
+                    />
+                ) : (
+                    <div className="absolute inset-0 flex h-full w-full items-center justify-center text-sm text-slate-400">
+                        Cover preview
+                    </div>
+                )}
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
                 <form onSubmit={handleSubmit} className="w-full">
                     <label htmlFor="game-name" className="block mb-1 font-medium">
                         Title
@@ -85,7 +105,6 @@ export default function GameEditor({
                         disabled={isSubmitting}
                         className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                     />
-                    {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
 
                     <label htmlFor="game-tags" className="block mt-3 mb-1 font-medium">
                         Tags
@@ -114,8 +133,25 @@ export default function GameEditor({
                         )}
                     </select>
 
+                    <label htmlFor="cover-image" className="block mt-3 mb-1 font-medium">
+                        Image URL
+                    </label>
+                    <input
+                        id="cover-image"
+                        name="cover_image"
+                        type="url"
+                        value={coverImage}
+                        onChange={(event) => {
+                            setCoverImage(event.target.value);
+                            setPreviewError(false);
+                            setError("");
+                        }}
+                        disabled={isSubmitting}
+                        className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
+                    />
+
                     {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-                    
+
                     <div className="mt-3">
                         <Button type="submit" variant="confirm">
                             {isSubmitting ? (game ? "Saving..." : "Adding...") : "Confirm"}
