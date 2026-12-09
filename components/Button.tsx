@@ -1,5 +1,4 @@
 type ButtonType = React.ButtonHTMLAttributes<HTMLButtonElement>["type"];
-type ButtonVariant = "default" | "confirm";
 
 interface ButtonProps {
     children: React.ReactNode;
@@ -12,6 +11,7 @@ interface ButtonProps {
 
 const buttonStyles = {
     primary: "before:bg-blue-500 hover:before:bg-blue-600 text-white",
+    confirm: "before:bg-green-500 hover:before:bg-green-600 text-white",
     danger: "before:bg-red-500 hover:before:bg-red-600 text-white",
     ghost: "hover:before:bg-slate-100 text-black",
 };

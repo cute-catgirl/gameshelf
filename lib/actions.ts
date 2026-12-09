@@ -12,6 +12,8 @@ export async function addGame(
     title: string,
     coverImage: string,
     tagIds: string[] = [],
+    tasksDone: number = 0,
+    totalTasks: number = 0,
 ) {
     const supabase = await createClient();
     const { data: claimsData } = await supabase.auth.getClaims();
@@ -23,6 +25,8 @@ export async function addGame(
             account_id: accountId,
             title,
             cover_image: coverImage,
+            tasks_done: tasksDone,
+            total_tasks: totalTasks,
         })
         .select()
         .single();
@@ -55,11 +59,18 @@ export async function updateGame(
     title: string,
     coverImage: string,
     tagIds: string[] = [],
+    tasksDone: number = 0,
+    totalTasks: number = 0,
 ) {
     const supabase = await createClient();
     const { data, error } = await supabase
         .from("game")
-        .update({ title, cover_image: coverImage })
+        .update({
+            title,
+            cover_image: coverImage,
+            tasks_done: tasksDone,
+            total_tasks: totalTasks,
+        })
         .eq("id", id)
         .select()
         .single();

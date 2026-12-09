@@ -5,14 +5,22 @@ interface ProgressBarProps {
     total: number;
 }
 export default function ProgressBar({done, total}: ProgressBarProps) {
-    const percentCalc = ((done / total) * 100).toFixed(2);
+    const safeDone = Math.max(0, done);
+    const safeTotal = Math.max(0, total);
+    const percent = safeTotal === 0
+        ? 0
+        : Math.min(100, (safeDone / safeTotal) * 100);
+
     return (
         <div className="w-full h-full rounded-lg overflow-hidden bg-gray-300 border-2 border-gray-500">
-            {done == total && <div className="w-full h-full bg-green-500" />
-            || done != total && <div
-                className="h-full bg-blue-500"
-                style={{width: `${percentCalc}%`}}
-            />}
+            {percent >= 100 && safeTotal > 0 ? (
+                <div className="w-full h-full bg-green-500" />
+            ) : (
+                <div
+                    className="h-full bg-blue-500"
+                    style={{ width: `${percent}%` }}
+                />
+            )}
         </div>
-    )
+    );
 }
