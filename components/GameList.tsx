@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 
 export default async function GameList() {
     const cookieStore = await cookies();
-    const res = await fetch("http://localhost:3000/api/games", {
+    const res = await fetch("https://gameshelf-six-rosy.vercel.app/api/games", {
         headers: { Cookie: cookieStore.toString() },
     });
     const games: Game[] = await res.json();
