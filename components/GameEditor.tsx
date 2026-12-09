@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { SubmitEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "./Button";
 import { addGame } from "@/lib/actions";
@@ -14,7 +14,7 @@ export default function GameEditor({ onAdded }: GameEditorProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const router = useRouter();
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         const trimmedTitle = title.trim();
 
@@ -48,21 +48,23 @@ export default function GameEditor({ onAdded }: GameEditorProps) {
             <div>
                 <form onSubmit={handleSubmit} className="w-full">
                     <label htmlFor="game-name" className="block mb-1 font-medium">
-                        Game name
+                        Title
                     </label>
                     <input
                         id="game-name"
                         name="title"
                         type="text"
                         value={title}
-                        onChange={(event) => setTitle(event.target.value)}
-                        placeholder="Enter a game name"
+                        onChange={(event) => {
+                            setTitle(event.target.value);
+                            setError("");
+                        }}
                         disabled={isSubmitting}
                         className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                     />
                     {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
                     <div className="mt-3">
-                        <Button type="submit">
+                        <Button type="submit" variant="confirm">
                             {isSubmitting ? "Adding..." : "Confirm"}
                         </Button>
                     </div>

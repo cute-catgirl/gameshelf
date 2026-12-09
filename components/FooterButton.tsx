@@ -28,7 +28,7 @@ export default function FooterButton() {
                             ×
                         </CloseButton>
                     </div>
-                    <GameEditor onAdded={() => setIsModalOpen(false)} />
+                    {isModalOpen && <GameEditor onAdded={() => setIsModalOpen(false)} />}
                 </Modal>
             </div>
         </footer>
