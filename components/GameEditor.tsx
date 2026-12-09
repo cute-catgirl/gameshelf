@@ -111,32 +111,39 @@ export default function GameEditor({
                         className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                     />
 
-                    <label htmlFor="game-tags" className="block mt-3 mb-1 font-medium">
-                        Tags
-                    </label>
-                    <select
-                        id="game-tags"
-                        multiple
-                        size={4}
-                        value={selectedTagIds}
-                        onChange={(event) => {
-                            const options = event.target.options;
-                            const value = Array.from(options)
-                                .filter((option) => option.selected)
-                                .map((option) => option.value);
-                            setSelectedTagIds(value);
-                        }}
-                        disabled={isSubmitting}
-                        className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
-                    >
-                        {availableTags.length > 0 ? availableTags.map((tag) => (
-                            <option key={tag.id} value={tag.id}>
-                                {tag.name}
-                            </option>
-                        )) : (
-                            <option disabled>No tags available</option>
-                        )}
-                    </select>
+                    <fieldset className="mt-3">
+                        <legend className="mb-1 font-medium">Tags</legend>
+                        <div
+                            className="h-32 w-full overflow-y-auto rounded-xl border border-slate-400 bg-slate-100 p-1"
+                            aria-disabled={isSubmitting}
+                        >
+                            {availableTags.length > 0 ? availableTags.map((tag) => (
+                                <label
+                                    key={tag.id}
+                                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-200 cursor-pointer"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={selectedTagIds.includes(tag.id)}
+                                        onChange={(event) => {
+                                            setSelectedTagIds((current) =>
+                                                event.target.checked
+                                                    ? [...current, tag.id]
+                                                    : current.filter((id) => id !== tag.id)
+                                            );
+                                        }}
+                                        disabled={isSubmitting}
+                                        className="accent-blue-600"
+                                    />
+                                    <p className="text-sm">{tag.name}</p>
+                                </label>
+                            )) : (
+                                <p className="px-2 py-2 text-sm text-slate-500">
+                                    No tags available
+                                </p>
+                            )}
+                        </div>
+                    </fieldset>
 
                     <label htmlFor="cover-image" className="block mt-3 mb-1 font-medium">
                         Image URL
