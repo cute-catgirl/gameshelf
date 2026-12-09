@@ -1,4 +1,5 @@
 type ButtonType = React.ButtonHTMLAttributes<HTMLButtonElement>["type"];
+type ButtonVariant = "default" | "confirm";
 
 interface ButtonProps {
     children: React.ReactNode;
@@ -21,6 +22,10 @@ export default function Button({
     onClick,
     formAction,
 }: ButtonProps) {
+    const variantClasses = variant === "confirm"
+        ? "before:bg-green-500 hover:before:bg-green-600"
+        : "before:bg-blue-500 hover:before:bg-blue-600";
+
     return (
         <button
             type={type}

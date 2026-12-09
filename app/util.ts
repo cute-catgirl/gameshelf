@@ -3,6 +3,8 @@ export interface Game {
     id: string;
     title: string;
     cover_image: string;
+    tasks_done: number;
+    total_tasks: number;
 }
 
 export interface Tag {
