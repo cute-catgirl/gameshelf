@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { deleteGame } from "@/lib/actions";
 import { Game, Tag } from "@/app/util";
-import GameCardButton from "./GameCardButton";
 import Modal from "./Modal";
-import CloseButton from "./CloseButton";
 import GameEditor from "./GameEditor";
+import Button from "./Button";
 
 interface GameCardActionsProps {
     game: Game;
@@ -19,24 +18,27 @@ export default function GameCardActions({ game, tags }: GameCardActionsProps) {
     return (
         <>
             <div className="absolute top-2 right-2 z-20 flex gap-1">
-                <GameCardButton
-                    type="button"
-                    onClick={() => setIsEditOpen(true)}
-                >
+                <Button square onClick={() => setIsEditOpen(true)}>
                     ✎
-                </GameCardButton>
+                </Button>
 
                 <form action={deleteGame.bind(null, game.id)}>
-                    <GameCardButton type="submit" variant="delete">
+                    <Button type="submit" style="danger" square>
                         ×
-                    </GameCardButton>
+                    </Button>
                 </form>
             </div>
 
             <Modal isOpen={isEditOpen}>
-                <div className="flex items-baseline gap-2">
-                    <h1 className="w-full text-2xl">Edit game</h1>
-                    <CloseButton onClick={() => setIsEditOpen(false)}>×</CloseButton>
+                <div className="flex items-baseline justify-between gap-2">
+                    <h1 className="text-2xl">Edit game</h1>
+                    <Button
+                        style="danger"
+                        square
+                        onClick={() => setIsEditOpen(false)}
+                    >
+                        ×
+                    </Button>
                 </div>
                 {isEditOpen && (
                     <GameEditor

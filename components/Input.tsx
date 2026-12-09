@@ -7,6 +7,7 @@ interface InputProps {
     secure?: boolean;
     placeholder?: string;
     required?: boolean;
+    disabled?: boolean;
     onChange?: InputHTMLAttributes<HTMLInputElement>["onChange"];
 }
 
@@ -17,6 +18,7 @@ export default function Input({
     secure,
     placeholder,
     required,
+    disabled,
     onChange,
 }: InputProps) {
     const id = useId();
@@ -35,6 +37,7 @@ export default function Input({
                 type={secure ? "password" : "text"}
                 placeholder={placeholder}
                 required={required}
+                disabled={disabled}
                 id={id}
             ></input>
         </div>

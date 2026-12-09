@@ -2,8 +2,7 @@
 import { useState } from "react";
 import Button from "./Button";
 import Modal from "./Modal";
-import CloseButton from "./CloseButton";
-import GameEditor from "./GameEditor"
+import GameEditor from "./GameEditor";
 
 export default function FooterButton() {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,15 +19,19 @@ export default function FooterButton() {
                 <Modal isOpen={isModalOpen}>
                     <div className="flex items-baseline gap-2">
                         <h1 className="w-full text-2xl">Add game</h1>
-                        <CloseButton
+                        <Button
+                            style="danger"
+                            square
                             onClick={() => {
                                 setIsModalOpen(false);
                             }}
                         >
                             ×
-                        </CloseButton>
+                        </Button>
                     </div>
-                    {isModalOpen && <GameEditor onAdded={() => setIsModalOpen(false)} />}
+                    {isModalOpen && (
+                        <GameEditor onAdded={() => setIsModalOpen(false)} />
+                    )}
                 </Modal>
             </div>
         </footer>
@@ -36,9 +39,9 @@ export default function FooterButton() {
 }
 
 const footerStyle: React.CSSProperties = {
-  position: "fixed",
-  left: "0",
-  bottom: "0",
-  display: 'block',
-  width: '100%',
-}
+    position: "fixed",
+    left: "0",
+    bottom: "0",
+    display: "block",
+    width: "100%",
+};
