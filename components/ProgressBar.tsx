@@ -12,14 +12,10 @@ export default function ProgressBar({ done, total }: ProgressBarProps) {
 
     return (
         <div className="w-full h-full rounded-full overflow-hidden bg-slate-300">
-            {percent >= 100 && safeTotal > 0 ? (
-                <div className="w-full h-full bg-green-500" />
-            ) : (
-                <div
-                    className="h-full bg-blue-500"
-                    style={{ width: `${percent}%` }}
-                />
-            )}
+            <div
+                className={`h-full ${percent >= 100 && safeTotal > 0 ? "bg-green-500" : "bg-blue-500"} transition-all`}
+                style={{ width: `${percent}%` }}
+            />
         </div>
     );
 }
