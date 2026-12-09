@@ -171,7 +171,7 @@ export async function getTags() {
     const { data, error } = await supabase
         .from("tag")
         .select()
-        .eq("account_id", claims?.sub);
+        .or(`account_id.eq.${claims?.sub},account_id.is.null`);
 
     if (error) {
         console.log(error);
