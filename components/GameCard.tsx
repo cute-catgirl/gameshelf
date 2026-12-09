@@ -2,6 +2,8 @@ import { getTagsOfGame } from "@/lib/actions";
 import Image from "next/image";
 import { Game, Tag } from "@/app/util";
 import { Pill } from "./Pill";
+import GameCardDeleteButton from "./GameCardDeleteButton";
+import { deleteGame } from "@/lib/actions";
 
 interface GameCardProps {
     game: Game;
@@ -18,6 +20,14 @@ export async function GameCard({ game }: GameCardProps) {
                     fill={true}
                     className="object-cover object-top group-hover:brightness-90 transition-all"
                 />
+                <form
+                    action={deleteGame.bind(null, game.id)}
+                    className="absolute top-2 right-2 z-20"
+                >
+                    <GameCardDeleteButton type="submit">
+                        ×
+                    </GameCardDeleteButton>
+                </form>
             </div>
             <div className="px-2">
                 <h1 className="text-lg font-medium py-1">{game.title}</h1>

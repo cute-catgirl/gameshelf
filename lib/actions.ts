@@ -4,19 +4,20 @@
 "use server";
 import { createClient } from "@/lib/supabase/server";
 import { Game, Tag } from "@/app/util";
+import { revalidatePath } from "next/cache";
 
 // GAME
 // add a game
-export async function addGame(
-    newGame: Game,
-    account_id: string,
-) {
+export async function addGame(title: string) {
     const supabase = await createClient();
+    const { data: claimsData } = await supabase.auth.getClaims();
+    const accountId = claimsData?.claims?.sub;
+
     const { data, error } = await supabase
         .from("game")
         .insert({
-            account_id: account_id,
-            title: newGame.title,
+            account_id: accountId,
+            title,
         })
         .select();
 
@@ -24,6 +25,8 @@ export async function addGame(
         console.error("Database update failed:", error.message);
         return { success: false, error: error.message };
     }
+
+    revalidatePath("/");
     return { success: true, data };
 }
 // update a game
@@ -45,18 +48,19 @@ export async function updateGame(
     return { success: true, data };
 }
 // delete a game
-export async function deleteGame(id: string) {
+export async function deleteGame(id: string, _formData: FormData) {
     const supabase = await createClient();
-    const { data, error } = await supabase
+    const { error } = await supabase
         .from("game")
         .delete()
         .eq("id", id);
 
     if (error) {
         console.error("Database update failed:", error.message);
-        return { success: false, error: error.message };
+        throw new Error(error.message);
     }
-    return { success: true, data };
+
+    revalidatePath("/");
 }
 // get a single game
 export async function getGame(id:string) {
