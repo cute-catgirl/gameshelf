@@ -20,7 +20,7 @@ export default function Modal({ isOpen, children }: ModalProps) {
     }
 
     return createPortal(
-        <div className="fixed inset-0 z-9999 flex h-screen w-screen bg-slate-900/50">
+        <div className={`fixed inset-0 z-9999 flex h-screen w-screen bg-slate-900/50 ${isOpen ? "fixed" : "hidden"}`}>
             <div className="relative z-10000 m-auto min-h-20 min-w-sm rounded-lg bg-white p-2">
                 {children}
             </div>

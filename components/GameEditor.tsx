@@ -200,7 +200,7 @@ export default function GameEditor({
                     {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
 
                     <div className="mt-3">
-                        <Button type="submit" variant="confirm">
+                        <Button type="submit" style="confirm">
                             {isSubmitting ? (game ? "Saving..." : "Adding...") : "Confirm"}
                         </Button>
                     </div>

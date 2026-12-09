@@ -1,0 +1,25 @@
+import { Tag } from "@/app/util";
+import { createClient } from "@/lib/supabase/server";
+import { NextResponse } from "next/server";
+
+export async function GET() {
+    const supabase = await createClient();
+    const { data: claimsData } = await supabase.auth.getClaims();
+    const claims = claimsData?.claims;
+    if (!claims) return NextResponse.json({ error: "You are not logged in"}, { status: 500})
+
+    const { data, error } = await supabase
+        .from("tag")
+        .select()
+        .eq("account_id", claims?.sub);
+    
+    if (error) {
+        return NextResponse.json(
+            { error: error }, { status: 500 }
+        )
+    }
+
+    console.log(data);
+
+    return NextResponse.json(data as Tag[]);
+}
