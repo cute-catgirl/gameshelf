@@ -131,34 +131,27 @@ export default function GameEditor({
                             className="h-32 w-full overflow-y-auto rounded-xl border border-slate-400 bg-slate-100 p-1"
                             aria-disabled={isSubmitting}
                         >
-                            {availableTags.length > 0 ? (
-                                availableTags.map((tag) => (
-                                    <label
-                                        key={tag.id}
-                                        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-200 cursor-pointer"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            checked={selectedTagIds.includes(
-                                                tag.id,
-                                            )}
-                                            onChange={(event) => {
-                                                setSelectedTagIds((current) =>
-                                                    event.target.checked
-                                                        ? [...current, tag.id]
-                                                        : current.filter(
-                                                              (id) =>
-                                                                  id !== tag.id,
-                                                          ),
-                                                );
-                                            }}
-                                            disabled={isSubmitting}
-                                            className="accent-blue-600"
-                                        />
-                                        <p className="text-sm">{tag.name}</p>
-                                    </label>
-                                ))
-                            ) : (
+                            {availableTags.length > 0 ? availableTags.map((tag) => (
+                                <label
+                                    key={tag.id}
+                                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-200 cursor-pointer"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={selectedTagIds.includes(tag.id)}
+                                        onChange={(event) => {
+                                            setSelectedTagIds((current) =>
+                                                event.target.checked
+                                                    ? [...current, tag.id]
+                                                    : current.filter((id) => id !== tag.id)
+                                            );
+                                        }}
+                                        disabled={isSubmitting}
+                                        className="accent-blue-600"
+                                    />
+                                    <p className="text-sm">{tag.name}</p>
+                                </label>
+                            )) : (
                                 <p className="px-2 py-2 text-sm text-slate-500">
                                     No tags available
                                 </p>
