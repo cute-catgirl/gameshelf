@@ -2,6 +2,7 @@ import { getTagsOfGame } from "@/lib/actions";
 import Image from "next/image";
 import { Game, Tag } from "@/app/util";
 import { Pill } from "./Pill";
+import GameCardActions from "./GameCardActions";
 import ProgressBar from "@/components/ProgressBar"
 
 interface GameCardProps {
@@ -21,6 +22,7 @@ export async function GameCard({ game }: GameCardProps) {
                     fill={true}
                     className="object-cover object-top group-hover:brightness-90 transition-all"
                 />
+                <GameCardActions game={game} tags={tags} />
             </div>
             <div></div>
             <div className="px-2 pb-3">
