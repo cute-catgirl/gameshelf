@@ -59,8 +59,21 @@ export default function GameEditor({
         setError("");
 
         const result = game
-            ? await updateGame(game.id, trimmedTitle, trimmedCoverImage, selectedTagIds, tasksDone, totalTasks)
-            : await addGame(trimmedTitle, trimmedCoverImage, selectedTagIds, tasksDone, totalTasks);
+            ? await updateGame(
+                  game.id,
+                  trimmedTitle,
+                  trimmedCoverImage,
+                  selectedTagIds,
+                  tasksDone,
+                  totalTasks,
+              )
+            : await addGame(
+                  trimmedTitle,
+                  trimmedCoverImage,
+                  selectedTagIds,
+                  tasksDone,
+                  totalTasks,
+              );
 
         if (!result.success) {
             setError(result.error || "Could not save the game.");
@@ -168,14 +181,20 @@ export default function GameEditor({
                             min={0}
                             value={tasksDone}
                             onChange={(event) => {
-                                const nextDone = Math.max(0, event.target.valueAsNumber || 0);
+                                const nextDone = Math.max(
+                                    0,
+                                    event.target.valueAsNumber || 0,
+                                );
                                 setTasksDone(Math.min(nextDone, totalTasks));
                             }}
                             className="w-20 border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                         />
                         <span>/</span>
                         {game ? (
-                            <p aria-label="Total tasks" className="w-20 px-2 py-1">
+                            <p
+                                aria-label="Total tasks"
+                                className="w-20 px-2 py-1"
+                            >
                                 {totalTasks}
                             </p>
                         ) : (
@@ -185,26 +204,34 @@ export default function GameEditor({
                                 min={0}
                                 value={totalTasks}
                                 onChange={(event) => {
-                                    const nextTotal = Math.max(0, event.target.valueAsNumber || 0);
+                                    const nextTotal = Math.max(
+                                        0,
+                                        event.target.valueAsNumber || 0,
+                                    );
                                     setTotalTasks(nextTotal);
-                                    setTasksDone((currentDone) => Math.min(currentDone, nextTotal));
+                                    setTasksDone((currentDone) =>
+                                        Math.min(currentDone, nextTotal),
+                                    );
                                 }}
                                 className="w-20 border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                             />
                         )}
                     </div>
                     <div className="w-full h-5 mt-2">
-                        <ProgressBar
-                            done={tasksDone}
-                            total={totalTasks}
-                        />
+                        <ProgressBar done={tasksDone} total={totalTasks} />
                     </div>
 
-                    {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+                    {error && (
+                        <p className="mt-2 text-sm text-red-600">{error}</p>
+                    )}
 
                     <div className="mt-3">
                         <Button type="submit" style="confirm">
-                            {isSubmitting ? (game ? "Saving..." : "Adding...") : "Confirm"}
+                            {isSubmitting
+                                ? game
+                                    ? "Saving..."
+                                    : "Adding..."
+                                : "Confirm"}
                         </Button>
                     </div>
                 </form>

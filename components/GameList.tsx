@@ -1,13 +1,9 @@
 import { Game } from "@/app/util";
 import { GameCard } from "@/components/GameCard";
-import { cookies } from "next/headers";
+import { getGames } from "@/lib/actions";
 
 export default async function GameList() {
-    const cookieStore = await cookies();
-    const res = await fetch("http://localhost:3000/api/games", {
-        headers: { Cookie: cookieStore.toString() },
-    });
-    const games: Game[] = await res.json();
+    const games: Game[] = await getGames();
 
     return (
         <div className="p-4 gap-2 flex flex-row flex-wrap">
