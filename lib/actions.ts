@@ -8,7 +8,7 @@ import { revalidatePath } from "next/cache";
 
 // GAME
 // add a game
-export async function addGame(title: string) {
+export async function addGame(title: string, tagIds: string[] = []) {
     const supabase = await createClient();
     const { data: claimsData } = await supabase.auth.getClaims();
     const accountId = claimsData?.claims?.sub;
@@ -19,11 +19,26 @@ export async function addGame(title: string) {
             account_id: accountId,
             title,
         })
-        .select();
+        .select()
+        .single();
 
     if (error) {
         console.error("Database update failed:", error.message);
         return { success: false, error: error.message };
+    }
+
+    if (tagIds.length > 0) {
+        const { error: tagError } = await supabase
+            .from("game_tag")
+            .insert(tagIds.map((tagId) => ({
+                game_id: data.id,
+                tag_id: tagId,
+            })));
+
+        if (tagError) {
+            console.error("Tag update failed:", tagError.message);
+            return { success: false, error: tagError.message };
+        }
     }
 
     revalidatePath("/");
@@ -32,19 +47,47 @@ export async function addGame(title: string) {
 // update a game
 export async function updateGame(
     id: string,
-    newGame: Game,
+    title: string,
+    tagIds: string[] = [],
 ) {
     const supabase = await createClient();
     const { data, error } = await supabase
         .from("game")
-        .update(newGame)
+        .update({ title })
         .eq("id", id)
-        .select();
+        .select()
+        .single();
 
     if (error) {
         console.error("Database update failed:", error.message);
         return { success: false, error: error.message };
     }
+
+    const { error: deleteTagsError } = await supabase
+        .from("game_tag")
+        .delete()
+        .eq("game_id", id);
+
+    if (deleteTagsError) {
+        console.error("Tag update failed:", deleteTagsError.message);
+        return { success: false, error: deleteTagsError.message };
+    }
+
+    if (tagIds.length > 0) {
+        const { error: insertTagsError } = await supabase
+            .from("game_tag")
+            .insert(tagIds.map((tagId) => ({
+                game_id: id,
+                tag_id: tagId,
+            })));
+
+        if (insertTagsError) {
+            console.error("Tag update failed:", insertTagsError.message);
+            return { success: false, error: insertTagsError.message };
+        }
+    }
+
+    revalidatePath("/");
     return { success: true, data };
 }
 // delete a game

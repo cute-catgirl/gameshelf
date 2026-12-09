@@ -14,7 +14,6 @@ export default function GameCardButton({
     children,
     type,
     variant = "default",
-    className,
     onClick,
     formAction,
 }: ButtonProps) {
