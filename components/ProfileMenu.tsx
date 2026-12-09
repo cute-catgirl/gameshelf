@@ -14,7 +14,7 @@ export default function ProfileMenu({ username }: { username: string }) {
             <Modal isOpen={isModalOpen}>
                 <div className="flex flex-col justify-between h-full gap-2">
                     <div>
-                        <h1 className="text-lg">{username}</h1>
+                        <h1 className="text-lg">Logged in as {username}</h1>
                     </div>
                     <Button style="danger" onClick={signOut}>
                         Log out
