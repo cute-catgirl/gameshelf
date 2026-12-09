@@ -5,7 +5,6 @@ import Button from "./Button";
 import { addGame, getTags, updateGame } from "@/lib/actions";
 import { Game, Tag } from "@/app/util";
 import Input from "./Input";
-import Image from "next/image";
 
 interface GameEditorProps {
     game?: Game;
@@ -84,7 +83,7 @@ export default function GameEditor({
         <div className="flex w-full gap-4">
             <div className="relative w-50 self-stretch shrink-0 overflow-hidden rounded-lg bg-slate-100">
                 {coverImage && !previewError ? (
-                    <Image
+                    <img
                         src={coverImage}
                         alt={
                             title
@@ -132,7 +131,7 @@ export default function GameEditor({
                             setSelectedTagIds(value);
                         }}
                         disabled={isSubmitting}
-                        className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1 min-h-35"
+                        className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1 min-h-30"
                     >
                         {availableTags.length > 0 ? (
                             availableTags.map((tag) => (
@@ -144,6 +143,18 @@ export default function GameEditor({
                             <option disabled>No tags available</option>
                         )}
                     </select>
+
+                    <Input
+                        name="cover_image"
+                        label="Cover Image URL"
+                        value={coverImage}
+                        onChange={(event) => {
+                            setCoverImage(event.target.value);
+                            setPreviewError(false);
+                            setError("");
+                        }}
+                        disabled={isSubmitting}
+                    />
 
                     {error && (
                         <p className="mt-2 text-sm text-red-600">{error}</p>
