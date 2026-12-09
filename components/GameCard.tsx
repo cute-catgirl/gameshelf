@@ -12,15 +12,26 @@ interface GameCardProps {
 export async function GameCard({ game }: GameCardProps) {
     const tags: Tag[] = await getTagsOfGame(game.id);
 
+    const isValidUrl = (urlString: string | URL) => {
+        try {
+            new URL(urlString);
+            return true;
+        } catch {
+            return false;
+        }
+    };
+
     return (
         <div className="border relative border-slate-200 w-3xs h-100 flex flex-col rounded-lg overflow-hidden shadow-sm bg-white group hover:bg-slate-50 transition-all">
             <div className="relative w-full h-full">
-                <Image
-                    src={game.cover_image || ""}
-                    alt={"Cover image for " + game.title}
-                    fill={true}
-                    className="object-cover object-top group-hover:brightness-90 transition-all"
-                />
+                {isValidUrl(game.cover_image) && (
+                    <Image
+                        src={game.cover_image}
+                        alt={"Cover image for " + game.title}
+                        fill={true}
+                        className="object-cover object-top group-hover:brightness-90 transition-all"
+                    />
+                )}
                 <GameCardActions game={game} tags={tags} />
             </div>
             <div></div>
