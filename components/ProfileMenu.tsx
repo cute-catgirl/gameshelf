@@ -19,7 +19,7 @@ export default function ProfileMenu({ username }: { username: string }) {
                     <Button style="danger" onClick={signOut}>
                         Log out
                     </Button>
-                    <Button>Close</Button>
+                    <Button onClick={() => setIsModalOpen(false)}>Close</Button>
                 </div>
             </Modal>
         </div>
