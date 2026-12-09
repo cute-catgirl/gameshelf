@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Button from "./Button";
 import { addGame, getTags, updateGame } from "@/lib/actions";
 import { Game, Tag } from "@/app/util";
+import ProgressBar from "./ProgressBar";
 
 interface GameEditorProps {
     game?: Game;
@@ -25,6 +26,8 @@ export default function GameEditor({
     const [availableTags, setAvailableTags] = useState<Tag[]>([]);
     const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialTagIds);
     const [previewError, setPreviewError] = useState(false);
+    const [tasksDone, setTasksDone] = useState(game?.tasks_done ?? 0);
+    const [totalTasks, setTotalTasks] = useState(game?.total_tasks ?? 0);
     const router = useRouter();
 
     useEffect(() => {
@@ -54,8 +57,8 @@ export default function GameEditor({
         setError("");
 
         const result = game
-            ? await updateGame(game.id, trimmedTitle, trimmedCoverImage, selectedTagIds)
-            : await addGame(trimmedTitle, trimmedCoverImage, selectedTagIds);
+            ? await updateGame(game.id, trimmedTitle, trimmedCoverImage, selectedTagIds, tasksDone, totalTasks)
+            : await addGame(trimmedTitle, trimmedCoverImage, selectedTagIds, tasksDone, totalTasks);
 
         if (!result.success) {
             setError(result.error || "Could not save the game.");
@@ -66,6 +69,8 @@ export default function GameEditor({
         setTitle("");
         setCoverImage("");
         setSelectedTagIds([]);
+        setTasksDone(0);
+        setTotalTasks(0);
         setIsSubmitting(false);
         router.refresh();
         onAdded?.();
@@ -74,7 +79,7 @@ export default function GameEditor({
 
     return (
         <div className="flex w-full gap-4">
-            <div className="relative w-50 self-stretch shrink-0 overflow-hidden rounded-lg bg-slate-100">
+            <div className="relative w-70 self-stretch shrink-0 overflow-hidden rounded-lg bg-slate-100">
                 {coverImage && !previewError ? (
                     <img
                         src={coverImage}
@@ -149,6 +154,48 @@ export default function GameEditor({
                         disabled={isSubmitting}
                         className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                     />
+
+                    <label className="block mt-3 mb-1 font-medium">
+                        Gameplay progress
+                    </label>
+                    <div className="flex items-center gap-2">
+                        <input
+                            aria-label="Tasks completed"
+                            type="number"
+                            min={0}
+                            value={tasksDone}
+                            onChange={(event) => {
+                                const nextDone = Math.max(0, event.target.valueAsNumber || 0);
+                                setTasksDone(Math.min(nextDone, totalTasks));
+                            }}
+                            className="w-20 border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
+                        />
+                        <span>/</span>
+                        {game ? (
+                            <p aria-label="Total tasks" className="w-20 px-2 py-1">
+                                {totalTasks}
+                            </p>
+                        ) : (
+                            <input
+                                aria-label="Total tasks"
+                                type="number"
+                                min={0}
+                                value={totalTasks}
+                                onChange={(event) => {
+                                    const nextTotal = Math.max(0, event.target.valueAsNumber || 0);
+                                    setTotalTasks(nextTotal);
+                                    setTasksDone((currentDone) => Math.min(currentDone, nextTotal));
+                                }}
+                                className="w-20 border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
+                            />
+                        )}
+                    </div>
+                    <div className="w-full h-5 mt-2">
+                        <ProgressBar
+                            done={tasksDone}
+                            total={totalTasks}
+                        />
+                    </div>
 
                     {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
 

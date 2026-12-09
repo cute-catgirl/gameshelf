@@ -1,5 +1,7 @@
 "use client";
-import { ReactNode, useEffect, useRef } from "react";
+
+import { ReactNode, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface ModalProps {
     isOpen: boolean;
@@ -7,13 +9,22 @@ interface ModalProps {
 }
 
 export default function Modal({ isOpen, children }: ModalProps) {
-    return (
-        <div
-            className={`bg-slate-900/50 w-screen h-screen z-10 inset-0 flex ${isOpen ? "fixed" : "hidden"}`}
-        >
-            <div className="m-auto bg-white rounded-lg min-w-sm min-h-20 p-2">
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    if (!isOpen || !mounted) {
+        return null;
+    }
+
+    return createPortal(
+        <div className="fixed inset-0 z-9999 flex h-screen w-screen bg-slate-900/50">
+            <div className="relative z-10000 m-auto min-h-20 min-w-sm rounded-lg bg-white p-2">
                 {children}
             </div>
-        </div>
+        </div>,
+        document.body
     );
 }
