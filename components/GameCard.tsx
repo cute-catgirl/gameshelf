@@ -1,13 +1,14 @@
+import { getTagsOfGame } from "@/lib/actions";
 import Image from "next/image";
 import { Game, Tag } from "@/app/util";
 import { Pill } from "./Pill";
 
 interface GameCardProps {
     game: Game;
-    tags: Tag[];
 }
 
-export function GameCard({ game, tags }: GameCardProps) {
+export async function GameCard({ game }: GameCardProps) {
+    const tags:Tag[] = await getTagsOfGame(game.id);
     return (
         <div className="border relative border-slate-200 w-3xs h-100 flex flex-col rounded-lg overflow-hidden shadow-sm bg-white group hover:bg-slate-50 transition-all">
             <div className="relative w-full h-full">

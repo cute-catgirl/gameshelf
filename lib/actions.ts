@@ -1,3 +1,6 @@
+// a singular file that handles most of the direct interactions with the database outside of setting up auth
+// meant to make the code in components easier to understand and reduce repeated code
+
 "use server";
 import { createClient } from "@/lib/supabase/server";
 import { Game, Tag } from "@/app/util";
@@ -114,13 +117,18 @@ export async function getTags() {
     return data as Tag[];
 }
 // get tags of a particular game
-export async function getGameTags(game_id:string) {
+export async function getTagsOfGame(game_id:string) {
     const supabase = await createClient();
 
     const { data, error } = await supabase
-        .from("game_tag")
-        .select()
-        .eq("game_id", game_id);
+        .from("tag")
+        .select(`
+            id,
+            name,
+            color,
+            game_tag!inner (game_id)
+        `)
+        .eq("game_tag.game_id", game_id)
     
     if (error) {
         console.log(error);
