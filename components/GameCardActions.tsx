@@ -6,6 +6,7 @@ import { Game, Tag } from "@/app/util";
 import Modal from "./Modal";
 import GameEditor from "./GameEditor";
 import Button from "./Button";
+import { X, Edit } from "lucide-react";
 
 interface GameCardActionsProps {
     game: Game;
@@ -19,12 +20,12 @@ export default function GameCardActions({ game, tags }: GameCardActionsProps) {
         <>
             <div className="absolute top-2 right-2 z-20 flex gap-1">
                 <Button square onClick={() => setIsEditOpen(true)}>
-                    ✎
+                    <Edit size={16}></Edit>
                 </Button>
 
                 <form action={deleteGame.bind(null, game.id)}>
                     <Button type="submit" style="danger" square>
-                        ×
+                        <X size={16}></X>
                     </Button>
                 </form>
             </div>
@@ -37,7 +38,7 @@ export default function GameCardActions({ game, tags }: GameCardActionsProps) {
                         square
                         onClick={() => setIsEditOpen(false)}
                     >
-                        ×
+                        <X size={16}></X>
                     </Button>
                 </div>
                 {isEditOpen && (
