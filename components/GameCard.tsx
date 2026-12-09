@@ -3,15 +3,14 @@ import Image from "next/image";
 import { Game, Tag } from "@/app/util";
 import { Pill } from "./Pill";
 import GameCardActions from "./GameCardActions";
-import ProgressBar from "@/components/ProgressBar"
+import ProgressBar from "@/components/ProgressBar";
 
 interface GameCardProps {
     game: Game;
 }
 
 export async function GameCard({ game }: GameCardProps) {
-    const tags:Tag[] = await getTagsOfGame(game.id);
-
+    const tags: Tag[] = await getTagsOfGame(game.id);
 
     return (
         <div className="border relative border-slate-200 w-3xs h-100 flex flex-col rounded-lg overflow-hidden shadow-sm bg-white group hover:bg-slate-50 transition-all">
@@ -35,15 +34,19 @@ export async function GameCard({ game }: GameCardProps) {
                     ))}
                 </div>
                 {/* progress bar does not appear if the game's total_tasks is zero */}
-                { (game.total_tasks > 0) && <div>
-                    <h2>progress: {game.tasks_done}/{game.total_tasks}</h2>
-                    <div className="w-full h-5">
-                        <ProgressBar 
-                            done={game.tasks_done}
-                            total={game.total_tasks}
-                        />
+                {game.total_tasks > 0 && (
+                    <div>
+                        <h2>
+                            progress: {game.tasks_done}/{game.total_tasks}
+                        </h2>
+                        <div className="w-full h-5">
+                            <ProgressBar
+                                done={game.tasks_done}
+                                total={game.total_tasks}
+                            />
+                        </div>
                     </div>
-                </div>}
+                )}
             </div>
         </div>
     );
